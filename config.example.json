@@ -1,0 +1,5 @@
+{
+  "youtube":   { "client_id": "PASTE.apps.googleusercontent.com", "client_secret": "PASTE", "privacy": "public" },
+  "tiktok":    { "client_key": "PASTE", "client_secret": "PASTE", "redirect_uri": "https://YOUR-REDIRECT-PAGE/", "privacy": "PUBLIC_TO_EVERYONE" },
+  "instagram": {}
+}
