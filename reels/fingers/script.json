@@ -1,0 +1,219 @@
+{
+ "title": "fingers",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "cover": [
+  "WHY DO YOUR FINGERS",
+  "GET WRINKLY?"
+ ],
+ "question": [
+  "HOW LONG UNTIL YOU'RE",
+  "A FULL RAISIN?"
+ ],
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "Why do your fingers get wrinkly in water?",
+   "sfx": [
+    [
+     "bubbles",
+     0.2
+    ]
+   ]
+  },
+  {
+   "scene": "hook",
+   "who": "friend",
+   "text": "Am I a raisin?!",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "sponge",
+   "text": "Most people think your skin just soaks up water, like a sponge. Nope.",
+   "sfx": [
+    [
+     "bubbles",
+     "soaks"
+    ],
+    [
+     "buzz",
+     "Nope."
+    ]
+   ]
+  },
+  {
+   "scene": "nerve",
+   "text": "Your own body does it on purpose. Your nerves give the order.",
+   "sfx": [
+    [
+     "ding",
+     "purpose."
+    ],
+    [
+     "pop",
+     "order."
+    ]
+   ]
+  },
+  {
+   "scene": "nerve",
+   "who": "friend",
+   "text": "My nerves did this?",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "proof",
+   "text": "Yep. Back in the 1930s, doctors noticed that fingers with damaged nerves stayed smooth, no matter how long they soaked.",
+   "sfx": [
+    [
+     "ding",
+     "smooth,"
+    ],
+    [
+     "bubbles",
+     "soaked."
+    ]
+   ]
+  },
+  {
+   "scene": "vessels",
+   "text": "Here's the trick. After a few minutes in water, the blood vessels in your fingertips squeeze tight.",
+   "sfx": [
+    [
+     "ticks",
+     "minutes"
+    ],
+    [
+     "boing",
+     "squeeze"
+    ]
+   ]
+  },
+  {
+   "scene": "sheet",
+   "text": "The inside shrinks a little, but your skin doesn't. So it folds, like a bed sheet that's way too big.",
+   "sfx": [
+    [
+     "pop",
+     "shrinks"
+    ],
+    [
+     "whoosh",
+     "folds,"
+    ]
+   ]
+  },
+  {
+   "scene": "same",
+   "text": "And get this. In a 2025 study, people soaked their fingers again, and the same wrinkle pattern came back.",
+   "sfx": [
+    [
+     "bubbles",
+     "soaked"
+    ],
+    [
+     "ding",
+     "same"
+    ]
+   ]
+  },
+  {
+   "scene": "same",
+   "who": "friend",
+   "text": "At least my raisins are consistent.",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "tire",
+   "text": "But why? One idea is grip. Wrinkles may work like tire treads, and push water away.",
+   "sfx": [
+    [
+     "whoosh",
+     "treads,"
+    ],
+    [
+     "bubbles",
+     "push"
+    ]
+   ]
+  },
+  {
+   "scene": "race",
+   "text": "In one test, wrinkly fingers moved wet marbles about 12 percent faster.",
+   "sfx": [
+    [
+     "ticks",
+     "moved"
+    ],
+    [
+     "ding",
+     "faster."
+    ]
+   ]
+  },
+  {
+   "scene": "race",
+   "who": "friend",
+   "text": "I'm basically a race car.",
+   "sfx": [
+    [
+     "whoosh",
+     0.5
+    ]
+   ]
+  },
+  {
+   "scene": "argue",
+   "text": "But another team tried it, and found no difference. So scientists are still arguing. About bath fingers.",
+   "sfx": [
+    [
+     "buzz",
+     "no"
+    ],
+    [
+     "boom",
+     "arguing."
+    ]
+   ]
+  },
+  {
+   "scene": "mode",
+   "text": "So you're not turning into a raisin. You're switching to water mode.",
+   "sfx": [
+    [
+     "ding",
+     "switching"
+    ]
+   ]
+  },
+  {
+   "scene": "ask",
+   "text": "How long until you're a full raisin?",
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "boing",
+     "raisin?"
+    ]
+   ]
+  }
+ ]
+}
