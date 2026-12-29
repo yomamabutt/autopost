@@ -31,4 +31,4 @@ Work in `reels/`. Copy the newest reel folder as a starting point; `reels/README
 3. Draw the scenes in `scenes.js`. `draw(t)` must depend only on `t`.
 4. `npx hyperframes lint <reel>`, look at stills, then `npx hyperframes render <reel> -f 30 -w 4 -o out.mp4`.
 
-Never post, or buy views or followers. The user approves and posts.
+Never buy views or followers. For the every-3-days run the user asked for: send them the 3 videos, then schedule them in Buffer at 6 PM New York time, never immediately. Outside that run, the user approves each post first.
