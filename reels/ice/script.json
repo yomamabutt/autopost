@@ -1,56 +1,162 @@
 {
   "title": "ice",
   "voice": "am_michael",
-  "speed": 1.05,
-  "end_card": "Follow for more random facts",
+  "speed": 1.08,
+  "cover": [
+    "WHY DOES ICE",
+    "FLOAT?"
+  ],
+  "question": [
+    "EVER EXPLODED A",
+    "SODA? CONFESS."
+  ],
   "lines": [
     {
       "scene": "hook",
-      "text": "Why does ice float? Honestly, it should sink."
+      "text": "Why does ice float? Honestly, it should sink.",
+      "sfx": [
+        [
+          "bubbles",
+          0.2
+        ]
+      ]
+    },
+    {
+      "scene": "hook",
+      "who": "friend",
+      "text": "Wait, it should?",
+      "sfx": [
+        [
+          "boing",
+          0.1
+        ]
+      ]
     },
     {
       "scene": "normal",
-      "text": "Most things get denser when they freeze, so the solid sinks in its own liquid."
+      "text": "Most things get denser when they freeze, so the solid sinks in its own liquid.",
+      "sfx": [
+        [
+          "bubbles",
+          "sinks"
+        ]
+      ]
     },
     {
       "scene": "weird",
-      "text": "Water said no thanks. Water gets bigger."
+      "text": "Water said no thanks. Water gets bigger.",
+      "sfx": [
+        [
+          "buzz",
+          "no"
+        ],
+        [
+          "boing",
+          "bigger"
+        ]
+      ]
     },
     {
       "scene": "liquid",
-      "text": "In liquid water, the molecules are a messy crowd, bumping into each other."
+      "text": "In liquid water, the molecules are a messy crowd, bumping into each other.",
+      "sfx": [
+        [
+          "bubbles",
+          0.5
+        ]
+      ]
     },
     {
       "scene": "grip",
-      "text": "Each one is a little bit sticky, like a tiny magnet."
+      "text": "Each one is a little bit sticky, like a tiny magnet.",
+      "sfx": [
+        [
+          "pop",
+          "sticky"
+        ]
+      ]
     },
     {
       "scene": "hexa",
-      "text": "When water freezes, they lock hands in neat six-sided rings."
+      "text": "When water freezes, they lock hands in neat six-sided rings.",
+      "sfx": [
+        [
+          "ding",
+          "rings"
+        ]
+      ]
     },
     {
       "scene": "gap",
-      "text": "And those rings are full of empty space."
+      "text": "And those rings are full of empty space.",
+      "sfx": [
+        [
+          "pop",
+          "empty"
+        ]
+      ]
     },
     {
       "scene": "nine",
-      "text": "So ice takes up about nine percent more room than the water it came from."
+      "text": "So ice takes up about nine percent more room than the water it came from.",
+      "sfx": [
+        [
+          "pop",
+          "nine"
+        ]
+      ]
     },
     {
       "scene": "same",
-      "text": "Same water, bigger body. That makes it less dense, so it floats."
+      "text": "Same water, bigger body. That makes it less dense, so it floats.",
+      "sfx": [
+        [
+          "ding",
+          "floats"
+        ]
+      ]
     },
     {
       "scene": "berg",
-      "text": "It only just floats, though. About ninety percent of an iceberg hides underwater."
+      "text": "It only just floats, though. About ninety percent of an iceberg hides underwater.",
+      "sfx": [
+        [
+          "bubbles",
+          "hides"
+        ]
+      ]
     },
     {
       "scene": "introvert",
-      "text": "Basically, the world's coldest introvert."
+      "who": "friend",
+      "text": "So it's an introvert.",
+      "sfx": [
+        [
+          "ding",
+          "introvert"
+        ]
+      ]
     },
     {
       "scene": "soda",
-      "text": "It's also why a soda can left in the freezer goes boom."
+      "text": "It's also why a soda can left in the freezer goes boom.",
+      "sfx": [
+        [
+          "boom",
+          "boom"
+        ]
+      ]
+    },
+    {
+      "scene": "soda",
+      "who": "friend",
+      "text": "So that was physics. Not me.",
+      "sfx": [
+        [
+          "boing",
+          "not"
+        ]
+      ]
     },
     {
       "scene": "lake",
@@ -62,19 +168,43 @@
     },
     {
       "scene": "fish",
-      "text": "So the fish just hang out down there all winter, completely unbothered."
+      "text": "So the fish just hang out down there all winter, completely unbothered.",
+      "sfx": [
+        [
+          "bubbles",
+          0.4
+        ]
+      ]
     },
     {
       "scene": "sink",
-      "text": "If ice sank, lakes could freeze from the bottom up. Terrible news for fish."
-    },
-    {
-      "scene": "outro",
-      "text": "So next time ice clinks in your drink, show some respect."
+      "text": "If ice sank, lakes could freeze from the bottom up. Terrible news for fish.",
+      "sfx": [
+        [
+          "buzz",
+          "terrible"
+        ]
+      ]
     },
     {
       "scene": "end",
-      "text": "It's breaking the rules, and saving the fish."
+      "text": "So ice breaks the rules, and saves the fish.",
+      "sfx": [
+        [
+          "ding",
+          "saves"
+        ]
+      ]
+    },
+    {
+      "scene": "ask",
+      "text": "Ever exploded a soda in the freezer? Confess in the comments.",
+      "sfx": [
+        [
+          "boom",
+          "exploded"
+        ]
+      ]
     }
   ]
 }

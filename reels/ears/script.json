@@ -1,20 +1,54 @@
 {
   "title": "ears",
   "voice": "am_michael",
-  "speed": 1.05,
-  "end_card": "Follow for more random facts",
+  "speed": 1.08,
+  "cover": [
+    "WHY DO YOUR EARS",
+    "POP ON A PLANE?"
+  ],
+  "question": [
+    "GUM, WATER OR",
+    "FAKE YAWN?"
+  ],
   "lines": [
     {
       "scene": "hook",
-      "text": "Why do your ears pop on a plane?"
+      "text": "Why do your ears pop on a plane?",
+      "sfx": [
+        [
+          "pop",
+          0.7
+        ],
+        [
+          "pop",
+          0.95
+        ]
+      ]
+    },
+    {
+      "scene": "hook",
+      "who": "friend",
+      "text": "Is my head exploding?!",
+      "sfx": [
+        [
+          "boing",
+          0.1
+        ]
+      ]
     },
     {
       "scene": "room",
-      "text": "Behind your eardrum is a tiny room full of air."
+      "text": "Nope. Behind your eardrum is a tiny room full of air."
     },
     {
       "scene": "equal",
-      "text": "Normally, the air inside and the air outside push equally. Everybody's happy."
+      "text": "Normally, the air inside and the air outside push equally. Everybody's happy.",
+      "sfx": [
+        [
+          "ding",
+          "happy"
+        ]
+      ]
     },
     {
       "scene": "climb",
@@ -22,27 +56,77 @@
     },
     {
       "scene": "cabin",
-      "text": "Planes do pump air in, but it still feels like standing on a tall mountain."
+      "text": "Planes pump air in, but it still feels like a tall mountain."
     },
     {
       "scene": "bulge",
-      "text": "So the trapped air pushes your eardrum outward, like a tiny balloon."
+      "text": "So the trapped air pushes your eardrum out, like a tiny balloon.",
+      "sfx": [
+        [
+          "boing",
+          "balloon"
+        ]
+      ]
     },
     {
       "scene": "muffle",
-      "text": "A stretched eardrum can't wobble properly, so everything sounds underwater."
+      "text": "And a stretched eardrum can't wobble properly.",
+      "sfx": [
+        [
+          "bubbles",
+          0.2
+        ]
+      ]
+    },
+    {
+      "scene": "muffle",
+      "who": "friend",
+      "text": "Why is everybody underwater?",
+      "sfx": [
+        [
+          "bubbles",
+          0.1
+        ]
+      ]
     },
     {
       "scene": "tube",
-      "text": "Luckily, that room has an emergency exit: the Eustachian tube."
+      "text": "Luckily, that room has an emergency exit: the Eustachian tube.",
+      "sfx": [
+        [
+          "ding",
+          "exit"
+        ]
+      ]
     },
     {
       "scene": "throat",
-      "text": "It runs from your ear to the back of your nose. Yes, they're connected. Gross."
+      "text": "It runs from your ear to the back of your nose."
+    },
+    {
+      "scene": "throat",
+      "who": "friend",
+      "text": "They're connected? Gross!",
+      "sfx": [
+        [
+          "buzz",
+          "gross"
+        ]
+      ]
     },
     {
       "scene": "popping",
-      "text": "It's usually squeezed shut. But when you swallow or yawn, it opens, and... pop!"
+      "text": "It's usually squeezed shut. But when you swallow or yawn, it opens, and... pop!",
+      "sfx": [
+        [
+          "pop",
+          "pop"
+        ],
+        [
+          "ding",
+          "pop"
+        ]
+      ]
     },
     {
       "scene": "landing",
@@ -50,7 +134,13 @@
     },
     {
       "scene": "door",
-      "text": "And the tube is like a stubborn door. Air gets out easily, but getting back in is a fight."
+      "text": "Air gets out of that tube easily, but getting back in is a fight.",
+      "sfx": [
+        [
+          "buzz",
+          "fight"
+        ]
+      ]
     },
     {
       "scene": "baby",
@@ -58,23 +148,60 @@
     },
     {
       "scene": "gum",
-      "text": "So chew gum, sip water, or fake a giant yawn."
+      "text": "So chew gum, sip water, or fake a giant yawn.",
+      "sfx": [
+        [
+          "pop",
+          "chew"
+        ],
+        [
+          "pop",
+          "sip"
+        ],
+        [
+          "pop",
+          "fake"
+        ]
+      ]
     },
     {
       "scene": "yawn",
-      "text": "Warning: yawns are contagious. You may take out the whole row."
+      "text": "Warning: yawns are contagious."
+    },
+    {
+      "scene": "yawn",
+      "who": "friend",
+      "text": "Too late. The whole row is down.",
+      "sfx": [
+        [
+          "boing",
+          "down"
+        ]
+      ]
     },
     {
       "scene": "cold",
       "text": "Got a cold? The tube swells up, so it can hurt more."
     },
     {
-      "scene": "outro",
-      "text": "So that pop isn't your ear breaking."
+      "scene": "end",
+      "text": "But your ear isn't breaking. It's basically burping through your nose.",
+      "sfx": [
+        [
+          "bubbles",
+          "burping"
+        ]
+      ]
     },
     {
-      "scene": "end",
-      "text": "It's basically your ear, burping through your nose."
+      "scene": "ask",
+      "text": "So what's your move: gum, water, or fake yawn?",
+      "sfx": [
+        [
+          "ding",
+          0.1
+        ]
+      ]
     }
   ]
 }

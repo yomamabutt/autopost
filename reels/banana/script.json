@@ -1,40 +1,108 @@
 {
   "title": "banana",
   "voice": "am_michael",
-  "speed": 1.05,
-  "end_card": "Follow for more random facts",
+  "speed": 1.08,
+  "cover": [
+    "WHY IS YOUR BANANA",
+    "RADIOACTIVE?"
+  ],
+  "question": [
+    "HOW MANY BANANAS",
+    "THIS WEEK?"
+  ],
   "lines": [
     {
       "scene": "hook",
-      "text": "Your banana is radioactive. Stay calm."
+      "text": "Why is your banana radioactive?",
+      "sfx": [
+        [
+          "ticks",
+          0.3
+        ]
+      ]
+    },
+    {
+      "scene": "hook",
+      "who": "friend",
+      "text": "My what is what?!",
+      "sfx": [
+        [
+          "boing",
+          0.1
+        ]
+      ]
     },
     {
       "scene": "potassium",
-      "text": "Bananas are full of potassium, and your body needs it."
+      "text": "Stay calm. Bananas are full of potassium, and your body needs it.",
+      "sfx": [
+        [
+          "pop",
+          "bananas"
+        ],
+        [
+          "pop",
+          "full"
+        ],
+        [
+          "pop",
+          "potassium"
+        ]
+      ]
     },
     {
       "scene": "weirdo",
-      "text": "But roughly one in every ten thousand potassium atoms is a weirdo: potassium forty."
+      "text": "But roughly one in every ten thousand potassium atoms is a weirdo: potassium forty.",
+      "sfx": [
+        [
+          "boing",
+          "weirdo"
+        ]
+      ]
     },
     {
       "scene": "unstable",
-      "text": "It's unstable. Sooner or later, it falls apart and spits out a bit of radiation."
+      "text": "It's unstable. Sooner or later, it falls apart and spits out a bit of radiation.",
+      "sfx": [
+        [
+          "buzz",
+          "falls"
+        ]
+      ]
     },
     {
       "scene": "clicks",
-      "text": "In one banana, that happens about fifteen times every second."
-    },
-    {
-      "scene": "slow",
-      "text": "And it's patient. Half of it takes over a billion years to decay."
+      "text": "In one banana, that happens about fifteen times every second.",
+      "sfx": [
+        [
+          "ticks",
+          0.2
+        ],
+        [
+          "ticks",
+          1.6
+        ]
+      ]
     },
     {
       "scene": "port",
-      "text": "A big shipment of bananas can even set off radiation alarms at ports."
+      "text": "A big shipment of bananas can even set off radiation alarms at ports.",
+      "sfx": [
+        [
+          "beep",
+          "alarms"
+        ]
+      ]
     },
     {
       "scene": "guard",
-      "text": "Imagine being the guard who has to arrest a banana."
+      "text": "Imagine being the guard who has to arrest a banana.",
+      "sfx": [
+        [
+          "buzz",
+          "arrest"
+        ]
+      ]
     },
     {
       "scene": "flight",
@@ -42,39 +110,120 @@
     },
     {
       "scene": "you",
-      "text": "And here's the twist. You are also radioactive."
+      "text": "And here's the twist. You are also radioactive.",
+      "sfx": [
+        [
+          "ding",
+          "radioactive"
+        ]
+      ]
+    },
+    {
+      "scene": "you",
+      "who": "friend",
+      "text": "Excuse me?!",
+      "sfx": [
+        [
+          "boing",
+          0.1
+        ]
+      ]
     },
     {
       "scene": "body",
-      "text": "Your body holds way more potassium than a banana, so you're ticking thousands of times a second."
+      "text": "Your body holds way more potassium than a banana, so you're ticking thousands of times a second.",
+      "sfx": [
+        [
+          "ticks",
+          "ticking"
+        ]
+      ]
     },
     {
       "scene": "hug",
-      "text": "Which means a hug is technically a radiation event. Worth it."
+      "text": "Which means a hug is technically a radiation event.",
+      "sfx": [
+        [
+          "ticks",
+          "radiation"
+        ]
+      ]
+    },
+    {
+      "scene": "hug",
+      "who": "friend",
+      "text": "Worth it.",
+      "sfx": [
+        [
+          "ding",
+          "worth"
+        ]
+      ]
     },
     {
       "scene": "extra",
-      "text": "And eating more bananas won't build it up. Your body just pees out the extra."
+      "text": "And eating more bananas won't build it up. Your body just pees out the extra.",
+      "sfx": [
+        [
+          "bubbles",
+          "pees"
+        ]
+      ]
     },
     {
       "scene": "danger",
-      "text": "To get a dangerous dose, you'd need millions of bananas. At once."
+      "who": "friend",
+      "text": "So how many is too many?"
+    },
+    {
+      "scene": "danger",
+      "text": "Millions. All at once.",
+      "sfx": [
+        [
+          "boom",
+          "millions"
+        ]
+      ]
     },
     {
       "scene": "stomach",
-      "text": "Your stomach would file a complaint long before that."
+      "text": "Your stomach would file a complaint long before that.",
+      "sfx": [
+        [
+          "buzz",
+          "complaint"
+        ]
+      ]
     },
     {
       "scene": "nuts",
-      "text": "Want a real show-off? Brazil nuts can be even more radioactive."
-    },
-    {
-      "scene": "outro",
-      "text": "So, is your banana dangerous? Nope."
+      "text": "Want a real show-off? Brazil nuts can be even more radioactive.",
+      "sfx": [
+        [
+          "ding",
+          "brazil"
+        ]
+      ]
     },
     {
       "scene": "end",
-      "text": "It's just a snack with a very tiny superpower."
+      "text": "So your banana is fine. It's just a snack with a very tiny superpower.",
+      "sfx": [
+        [
+          "ding",
+          "superpower"
+        ]
+      ]
+    },
+    {
+      "scene": "ask",
+      "text": "How many bananas have you had this week? Report below.",
+      "sfx": [
+        [
+          "pop",
+          0.1
+        ]
+      ]
     }
   ]
 }

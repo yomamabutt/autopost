@@ -29,6 +29,7 @@ GREEN = (40, 170, 90)
 SKIN = (242, 201, 160)
 SKY1, SKY2 = (120, 190, 255), (200, 232, 255)
 
+FRIEND_CAP = (255, 140, 130)   # caption highlight while the sidekick talks
 CHANNEL = "TINY GENIUS"   # label shown at the top of every video
 CARD_BOX = (70, 320, 1010, 1010)
 CARD_C = ((CARD_BOX[0] + CARD_BOX[2]) / 2, (CARD_BOX[1] + CARD_BOX[3]) / 2)
@@ -215,6 +216,38 @@ def narrator(pen, x, feet, t, talk=0.0, pose="idle", look=(0.6, -0.4), scale=1.0
         p.arc(mx, my - 10, 20, 12, 20, 160, INK, 5)
 
 
+def friend(pen, x, feet, t, talk=0.0, scale=1.0):
+    """The sidekick: red shirt, messy hair. Asks what the viewer is thinking."""
+    p = pen.scaled(x, feet, scale)
+    bob = math.sin(t * 2 * math.pi * 1.9 + 1) * (9 if talk > 0 else 3)
+    hx, hy, sy = x + math.sin(t * 1.9 + 2) * 4, feet - 285 + bob, feet - 200 + bob
+    for sx in (-1, 1):
+        p.line([(x + sx * 20, feet - 110 + bob * 0.5), (x + sx * 34, feet)], INK, 13)
+        p.line([(x + sx * 34, feet), (x + sx * 58, feet)], INK, 13)
+        up = -45 if talk > 0 else 125
+        hand = (x + sx * (125 if talk > 0 else 92), sy + up + 10 * math.sin(t * 9 + sx))
+        p.line([(x + sx * 48, sy), (x + sx * 100, sy + (30 if talk > 0 else 66)), hand], INK, 13)
+        p.ellipse(*hand, 17, 17, fill=SKIN, outline=INK, w=5)
+    p.poly([(x - 54, sy - 8), (x + 54, sy - 8), (x + 45, feet - 102 + bob * 0.5), (x - 45, feet - 102 + bob * 0.5)],
+           fill=RED, outline=INK, w=6)
+    hair = [(hx + 92 * math.cos(math.radians(a)) * (1.16 if k % 2 else 0.95),
+             hy + 6 + 88 * math.sin(math.radians(a)) * (1.2 if k % 2 else 0.95)) for k, a in enumerate(range(180, 361, 15))]
+    p.poly(hair, fill=(110, 70, 40), outline=INK, w=6)
+    p.ellipse(hx, hy + 8, 74, 68, fill=SKIN, outline=INK, w=6)
+    p.pie(hx, hy + 6, 74, 66, 195, 345, (110, 70, 40))
+    big = 1.18 if talk > 0 else 1.0
+    for ex in (hx - 28, hx + 26):
+        if (t + 1.4) % 3.7 < 0.12:
+            p.line([(ex - 16, hy + 14), (ex + 16, hy + 14)], INK, 6)
+        else:
+            p.ellipse(ex, hy + 14, 18 * big, 22 * big, fill=(255, 255, 255), outline=INK, w=4)
+            p.ellipse(ex - 6, hy + 11, 9, 10, fill=INK)
+    if talk > 0.08:
+        p.ellipse(hx - 4, hy + 50, 17, 5 + 13 * talk, fill=(150, 30, 40), outline=INK, w=4)
+    else:
+        p.arc(hx - 4, hy + 40, 18, 11, 20, 160, INK, 5)
+
+
 # ---------------------------------------------------------------- captions ---
 def caption_groups(lines, max_words=3, max_chars=16):
     groups = []
@@ -229,12 +262,14 @@ def caption_groups(lines, max_words=3, max_chars=16):
         if groups:
             groups[-1] = groups[-1]  # last group of the line
             groups[-1][-1]["line_end"] = ln["e"]
+        for g in groups:
+            g[0].setdefault("who", ln.get("who"))
     out = []
     for i, g in enumerate(groups):
         s = g[0]["s"]
         nxt = groups[i + 1][0]["s"] if i + 1 < len(groups) else g[-1]["e"] + 0.3
         e = min(nxt, g[-1].get("line_end", nxt) + 0.25) if "line_end" in g[-1] else nxt
-        out.append({"s": s, "e": e, "words": g})
+        out.append({"s": s, "e": e, "words": g, "who": g[0].get("who")})
     return out
 
 
@@ -262,14 +297,18 @@ def draw_caption(pen, groups, t, y=1110, size=82, shift=0.08):
                     w = g["words"][i]
                     nxt_s = g["words"][i + 1]["s"] if i + 1 < len(ws) else g["e"]
                     active = w["s"] <= t < nxt_s
-                    pen.text(x, yy, ws[i], sz, fill=YELLOW if active else (255, 255, 255),
+                    pen.text(x, yy, ws[i], sz, fill=(FRIEND_CAP if g["who"] else YELLOW) if active else (255, 255, 255),
                              anchor="lm", stroke=9, sfill=INK)
                     x += widths[i] + space
             return
 
 
-def mouth_open(lines, t):
+def mouth_open(lines, t, who=None):
     for ln in lines:
+        if ln.get("who") != who:
+            continue
+        if who and ln["s"] <= t < ln["e"]:               # short lines: keep talking right through
+            return 0.35 + 0.65 * abs(math.sin((t - ln["s"]) * 20))
         for w in ln["words"]:
             if w["s"] <= t < w["e"]:
                 return 0.45 + 0.55 * abs(math.sin((t - w["s"]) * 22))
@@ -309,6 +348,53 @@ def make_music(path, dur, bpm=100, sr=44100):
     with wavmod.open(str(path), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
         w.writeframes((out * 32767).astype("<i2").tobytes())
+
+
+# ---------------------------------------------------------------- sound effects ---
+def sound(name, sr=44100):
+    """Small synthesized effects, so nothing needs a licence."""
+    rng = np.random.default_rng(7)
+    T = lambda d: np.arange(int(d * sr)) / sr
+    sweep = lambda t, f0, f1, d: np.sin(2 * np.pi * (f0 * t + (f1 - f0) * t * t / (2 * d)))
+    if name == "whoosh":
+        t = T(0.28); n = np.convolve(rng.normal(size=len(t)), np.ones(14) / 14, "same")
+        return n * np.sin(np.pi * t / 0.28) ** 2 * 1.6
+    if name == "pop":
+        t = T(0.09); return sweep(t, 380, 1100, 0.09) * np.exp(-t * 34)
+    if name == "ding":
+        t = T(0.8); return (np.sin(2 * np.pi * 1318 * t) + 0.5 * np.sin(2 * np.pi * 2637 * t)) * np.exp(-t * 6) * 0.6
+    if name == "boing":
+        t = T(0.55); return np.sin(2 * np.pi * (170 + 70 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 4) + 120 * t) * t) * np.exp(-t * 5)
+    if name == "buzz":
+        t = T(0.38); return np.sign(np.sin(2 * np.pi * 118 * t)) * np.minimum(1, (0.38 - t) / 0.05) * 0.4
+    if name == "beep":
+        t = T(0.75); return np.sin(2 * np.pi * 980 * t) * ((t * 4) % 1 < 0.5) * 0.45
+    if name == "ticks":
+        out = np.zeros(int(1.4 * sr)); c = T(0.012); c = rng.normal(size=len(c)) * np.exp(-c * 400)
+        for a in np.sort(rng.uniform(0, 1.35, 20)):
+            i = int(a * sr); out[i:i + len(c)] += c[:len(out) - i]
+        return out * 0.7
+    if name == "bubbles":
+        out = np.zeros(int(0.9 * sr))
+        for k, a in enumerate(np.linspace(0, 0.75, 7)):
+            t = T(0.08); f = 300 + 90 * (k * 3 % 5); i = int(a * sr)
+            out[i:i + len(t)] += sweep(t, f, f * 1.9, 0.08) * np.exp(-t * 30)
+        return out
+    if name == "boom":
+        t = T(0.9); n = np.convolve(rng.normal(size=len(t)), np.ones(60) / 60, "same") * 5
+        return (np.sin(2 * np.pi * (38 * t + 5 * (1 - np.exp(-t * 14)))) + n * 0.6) * np.exp(-t * 5)
+    raise ValueError(f"unknown sound effect: {name}")
+
+
+def make_sfx(path, events, dur, sr=44100):
+    """events: [(seconds, name, volume)]"""
+    out = np.zeros(int(dur * sr))
+    for at, name, vol in events:
+        a = sound(name, sr); a = a / (np.abs(a).max() + 1e-9) * vol; i = max(0, int(at * sr)); a = a[:max(0, len(out) - i)]
+        out[i:i + len(a)] += a
+    with wavmod.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((np.clip(out, -1, 1) * 32767).astype("<i2").tobytes())
 
 
 # ---------------------------------------------------------------- output ---
@@ -378,18 +464,26 @@ def brand_chip(p):
     p.text(540, 251, CHANNEL, 40, fill=YELLOW)
 
 
-def end_card(p, lt, t):
-    k = ease_out_back(lt / 0.35)
-    q = p.scaled(540, 560, k)
-    q.text(540, 430, "FOLLOW", 150, fill=YELLOW, stroke=12)
-    q.text(540, 590, "FOR MORE", 110, fill=(255, 255, 255), stroke=11)
-    q.rect(150, 680, 930, 830, fill=BLUE, outline=INK, w=8, r=75)
-    q.text(540, 757, "RANDOM FACTS", 92, fill=(255, 255, 255), stroke=8)
-    pul = 1 + 0.06 * math.sin(lt * 8)
-    b = p.scaled(540, 960, pul * ease_out_back((lt - 0.3) / 0.3))
-    b.rect(330, 905, 750, 1015, fill=RED, outline=INK, w=7, r=55)
-    b.text(540, 960, "+ FOLLOW", 60, fill=(255, 255, 255))
-    narrator(p, 540, 1640, t, 0, "wave", (0, 0.2), scale=1.22)
+def end_card(p, lt, t, cover, question, talk=0.0):
+    """Repeats the topic, so a cover picked from the end still says what the video is about."""
+    brand_chip(p)
+    q = p.scaled(540, 430, ease_out_back(lt / 0.3))
+    q.rect(70, 325, 1010, 545, fill=YELLOW, outline=INK, w=8, r=36)
+    for i, (txt, col) in enumerate(zip(cover, (INK, RED))):
+        q.text(540, 388 + 96 * i, txt, min(76, 76 * 860 / max(1, p.text_w(txt, 76))), fill=col)
+    q = p.scaled(540, 690, ease_out_back((lt - 0.15) / 0.3))
+    if q.sc > 0.05:
+        q.rect(70, 590, 1010, 800, fill=WHITE, outline=INK, w=7, r=40)
+        q.poly([(300, 797), (380, 797), (315, 860)], fill=WHITE, outline=INK, w=7); q.rect(296, 775, 386, 797, fill=WHITE)
+        for i, txt in enumerate(question):
+            q.text(540, 655 + 82 * i, txt, min(62, 62 * 860 / max(1, p.text_w(txt, 62))), fill=BLUE)
+    pul = 1 + 0.05 * math.sin(lt * 8)
+    b = p.scaled(540, 960, pul * ease_out_back((lt - 0.4) / 0.3))
+    if b.sc > 0.05:
+        b.rect(130, 895, 950, 1025, fill=RED, outline=INK, w=8, r=65)
+        b.text(540, 960, "FOLLOW FOR MORE", 62, fill=WHITE)
+    narrator(p, 300, 1640, t, talk, "wave", (0, 0.2), scale=1.22)
+    friend(p, 800, 1640, t, 0, 1.12)
 
 
 _frame = None      # set by run_reel before the worker pool forks
@@ -399,34 +493,58 @@ def _frame_bytes(i):
     return _frame(i / FPS).tobytes()
 
 
-def run_reel(here, scenes, out_name, argv, end_len=2.6, caption_skip=("hook",)):
+def plan_scenes(lines, total):
+    """Merge neighbouring lines that share a scene, and pick the camera cuts inside each one."""
+    out = []
+    for i, ln in enumerate(lines):
+        start = ln["s"] - 0.1 if i else 0.0
+        if out and out[-1]["scene"] == ln["scene"]:
+            out[-1]["e"] = ln["e"]; out[-1]["words"] = out[-1]["words"] + ln["words"]; out[-1]["cuts"].append(start)
+        else:
+            out.append({**ln, "start": start, "cuts": []})
+    for i, sc in enumerate(out):
+        end = out[i + 1]["start"] if i + 1 < len(out) else total
+        sc["dur"] = end - sc["start"]
+        marks = [sc["start"]] + sc["cuts"] + [end]
+        for a, b in zip(marks, marks[1:]):              # nothing holds still for more than ~3 s
+            if b - a > 3.0:
+                near = min((w["s"] for w in sc["words"] if a + 1.2 < w["s"] < b - 1.0),
+                           key=lambda x: abs(x - (a + b) / 2), default=None)
+                if near:
+                    sc["cuts"].append(near)
+        sc["cuts"].sort()
+    return out
+
+
+def run_reel(here, scenes, out_name, argv, end_len=1.2, caption_skip=("hook",)):
     """Render a reel. scenes: {scene_key: (draw_fn(p, lt, t, line), narrator_pose)}.
-    draw_fn draws inside the card; line has s, e, dur, words. argv may contain --stills t1,t2,..."""
+    draw_fn draws inside the card; line has s, e, dur, words. argv may contain --stills t1,t2,...
+    script.json also gives "cover" and "question" (two short lines each) for the end screen, and the
+    last line uses the scene "ask", which is spoken over it."""
     import json, sys
     from pathlib import Path
     here = Path(here); build = here / "build"
+    script = json.loads((here / "script.json").read_text(encoding="utf-8-sig"))
     tim = json.loads((build / "timings.json").read_text())
     lines = tim["lines"]
-    for i, ln in enumerate(lines):
-        ln["start"] = ln["s"] - 0.1 if i else 0.0
-    for i, ln in enumerate(lines):
-        ln["dur"] = (lines[i + 1]["start"] if i + 1 < len(lines) else tim["total"] + 0.35) - ln["start"]
-    total = tim["total"] + 0.35 + end_len
-    groups = caption_groups(lines)
+    total = tim["total"] + end_len
+    plan = plan_scenes(lines, total)
+    groups = caption_groups([l for l in lines if l["scene"] != "ask" and (l["scene"] not in caption_skip or l.get("who"))])
 
     def frame(t):
         canvas = Image.new("RGB", (W * S, H * S), BG)
         p = Pen(canvas)
         background(p)
-        if t >= tim["total"] + 0.35:
-            end_card(p, t - tim["total"] - 0.35, t)
-            return finish(canvas, 1.0)
-        brand_chip(p)
-        ln = lines[0]
-        for l in lines:
+        ln = plan[0]
+        for l in plan:
             if t >= l["start"]:
                 ln = l
         lt = t - ln["start"]
+        talk = mouth_open(lines, t)
+        if ln["scene"] == "ask":
+            end_card(p, lt, t, script["cover"], script["question"], talk)
+            return finish(canvas, 1.0)
+        brand_chip(p)
         fn, pose = scenes[ln["scene"]]
         x0, y0, x1, y1 = CARD_BOX
         p.rect(x0 + 12, y0 + 14, x1 + 12, y1 + 14, fill=INK, r=40)
@@ -434,10 +552,13 @@ def run_reel(here, scenes, out_name, argv, end_len=2.6, caption_skip=("hook",)):
         k = 0.82 + 0.18 * ease_out_back(lt / 0.32)
         fn(p.scaled(*CARD_C, k), lt, t, ln)
         look = (0.7, -0.7) if pose == "point" else (0.2, 0.1)
-        narrator(p, 300, 1640, t, mouth_open(lines, t), pose, look, scale=1.22)
-        if ln["scene"] not in caption_skip:
-            draw_caption(p, groups, t, y=1082, size=76)
-        return finish(canvas, 1.0 + 0.035 * clamp(lt / 3.0))
+        ftalk = mouth_open(lines, t, "friend")
+        narrator(p, 300, 1640, t, talk, pose, (0.9, 0.1) if ftalk else look, scale=1.22)
+        friend(p, 800, 1640, t, ftalk, 1.12)
+        draw_caption(p, groups, t, y=1082, size=76)
+        done = [c for c in ln["cuts"] if t >= c]
+        since = t - (done[-1] if done else ln["start"])
+        return finish(canvas, (1.09 if len(done) % 2 else 1.0) + 0.03 * clamp(since / 3.0), (540, 900))
 
     if "--stills" in argv:
         ts = [float(x) for x in argv[argv.index("--stills") + 1].split(",")]
@@ -446,8 +567,13 @@ def run_reel(here, scenes, out_name, argv, end_len=2.6, caption_skip=("hook",)):
         print("stills:", len(ts))
         return
     make_music(build / "music.wav", total)
+    events = [(sc["start"] - 0.06, "whoosh", 0.16) for sc in plan[1:]] + [(c - 0.02, "pop", 0.10) for sc in plan for c in sc["cuts"]]
+    for src, ln in zip(script["lines"], lines):
+        for name, at in src.get("sfx", []):              # at: a word in the line, or seconds into it
+            events.append((word_t(ln, at) if isinstance(at, str) else ln["s"] + at, name, 0.34))
+    make_sfx(build / "sfx.wav", events, total)
     out = here.parent / out_name
-    enc = encoder(out, build / "voice.wav", build / "music.wav")
+    enc = encoder(out, build / "voice.wav", build / "music.wav", build / "sfx.wav")
     n = int(total * FPS)
     global _frame
     _frame = frame
@@ -464,11 +590,11 @@ def run_reel(here, scenes, out_name, argv, end_len=2.6, caption_skip=("hook",)):
     print("done:", out, f"{total:.2f}s")
 
 
-def encoder(out, voice, music, music_vol=0.10):
+def encoder(out, voice, music, sfx, music_vol=0.10):
     return subprocess.Popen([
         "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-        "-r", str(FPS), "-i", "-", "-i", str(voice), "-i", str(music), "-filter_complex",
-        f"[1:a]apad[v];[2:a]volume={music_vol}[m];[v][m]amix=inputs=2:duration=shortest:normalize=0[a]",
+        "-r", str(FPS), "-i", "-", "-i", str(voice), "-i", str(music), "-i", str(sfx), "-filter_complex",
+        f"[1:a]apad[v];[2:a]volume={music_vol}[m];[v][m][3:a]amix=inputs=3:duration=shortest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]",
         "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
         "-shortest", str(out)], stdin=subprocess.PIPE)

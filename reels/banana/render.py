@@ -73,7 +73,7 @@ def person(p, x, y, s, col, arms):
 # ----------------------------------------------------------------- scenes ---
 def sc_hook(p, lt, t, ln):
     p.rect(110, 360, 970, 540, fill=YELLOW, outline=INK, w=6, r=28)
-    p.text(540, 415, "YOUR BANANA IS", 58); p.text(540, 495, "RADIOACTIVE", 74, fill=RED)
+    p.text(540, 415, "WHY IS YOUR BANANA", 58); p.text(540, 495, "RADIOACTIVE?", 72, fill=RED)
     banana(p, 540, 800, 1.55, glow=1, t=t)
 
 
@@ -191,7 +191,7 @@ def sc_hug(p, lt, t, ln):
     person(p, 540 - d, 800, 1.15, RED, [(105, -75)]); person(p, 540 + d, 800, 1.15, BLUE, [(-105, -55)])
     q = pop(p, 540, 500, lt, word_t(ln, "worth") - ln["s"])
     if q:
-        q.stamp(800, 520, "WORTH IT", 52, GREEN, 8)
+        q.stamp(845, 610, "WORTH IT", 50, GREEN, 8)
 
 
 def sc_extra(p, lt, t, ln):

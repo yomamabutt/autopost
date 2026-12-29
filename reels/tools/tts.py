@@ -3,7 +3,7 @@
 Usage: python tts.py <reel_dir> --models <dir with model.onnx and <voice>.bin>
 Voice model: Kokoro-82M ONNX. Word timings: faster-whisper, matched back to the script text.
 """
-import argparse, difflib, json, re
+import argparse, difflib, hashlib, json, re
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -59,23 +59,31 @@ ap = argparse.ArgumentParser(); ap.add_argument("reel", type=Path); ap.add_argum
 args = ap.parse_args()
 script = json.loads((args.reel / "script.json").read_text(encoding="utf-8-sig"))
 build = args.reel / "build"; build.mkdir(exist_ok=True)
-voice = np.fromfile(args.models / f"{script['voice']}.bin", dtype=np.float32).reshape(-1, 1, 256)
-np.savez(build / "voices.npz", **{script["voice"]: voice})
+cast = {None: (script["voice"], script.get("speed", 1.0)), "friend": ("af_heart", 1.1)}   # who -> voice, speed
+cache = build / "lines"; cache.mkdir(exist_ok=True)      # unchanged lines are not voiced again
+np.savez(build / "voices.npz", **{v: np.fromfile(args.models / f"{v}.bin", dtype=np.float32).reshape(-1, 1, 256)
+                                  for v, _ in cast.values()})
 tts = Kokoro(str(args.models / "model.onnx"), str(build / "voices.npz"))
 asr = WhisperModel("base.en", device="cpu", compute_type="int8")
 
 audio, lines, at, SR = [], [], LEAD, 24000
 audio.append(np.zeros(int(LEAD * SR), np.float32))
 for ln in script["lines"]:
-    a, sr = tts.create(ln["text"], voice=script["voice"], speed=script.get("speed", 1.0), lang="en-us")
-    assert sr == SR
+    voice, speed = cast[ln.get("who")]
+    f = cache / (hashlib.sha1(f"{voice}|{speed}|{ln['text']}".encode()).hexdigest()[:16] + ".wav")
+    if not f.exists():
+        a, sr = tts.create(ln["text"], voice=voice, speed=speed, lang="en-us")
+        assert sr == SR
+        sf.write(f, np.asarray(a, np.float32).squeeze(), SR)
+    a = sf.read(f, dtype="float32")[0]
+    a = a / np.abs(a).max() * 0.89                       # same level for both voices
     a = tighten(trim(np.asarray(a, np.float32).squeeze(), SR), SR); dur = len(a) / SR
     a16 = np.interp(np.arange(0, dur, 1 / 16000), np.arange(len(a)) / SR, a).astype(np.float32)
     heard = [w for s in asr.transcribe(a16, word_timestamps=True, language="en")[0] for w in s.words]
     ws, t, match = word_times(ln["text"], heard, dur)
     if match < 0.9:
         print(f"  check '{ln['scene']}' ({match:.2f}): heard {''.join(h.word for h in heard)}")
-    lines.append({"scene": ln["scene"], "text": ln["text"], "s": at, "e": at + dur,
+    lines.append({"scene": ln["scene"], "who": ln.get("who"), "text": ln["text"], "s": at, "e": at + dur,
                   "words": [{"w": w, "s": at + s, "e": at + e} for w, (s, e) in zip(ws, t)]})
     audio += [a, np.zeros(int(GAP * SR), np.float32)]
     at = sum(map(len, audio)) / SR
