@@ -1,0 +1,80 @@
+{
+  "title": "ice",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "end_card": "Follow for more random facts",
+  "lines": [
+    {
+      "scene": "hook",
+      "text": "Why does ice float? Honestly, it should sink."
+    },
+    {
+      "scene": "normal",
+      "text": "Most things get denser when they freeze, so the solid sinks in its own liquid."
+    },
+    {
+      "scene": "weird",
+      "text": "Water said no thanks. Water gets bigger."
+    },
+    {
+      "scene": "liquid",
+      "text": "In liquid water, the molecules are a messy crowd, bumping into each other."
+    },
+    {
+      "scene": "grip",
+      "text": "Each one is a little bit sticky, like a tiny magnet."
+    },
+    {
+      "scene": "hexa",
+      "text": "When water freezes, they lock hands in neat six-sided rings."
+    },
+    {
+      "scene": "gap",
+      "text": "And those rings are full of empty space."
+    },
+    {
+      "scene": "nine",
+      "text": "So ice takes up about nine percent more room than the water it came from."
+    },
+    {
+      "scene": "same",
+      "text": "Same water, bigger body. That makes it less dense, so it floats."
+    },
+    {
+      "scene": "berg",
+      "text": "It only just floats, though. About ninety percent of an iceberg hides underwater."
+    },
+    {
+      "scene": "introvert",
+      "text": "Basically, the world's coldest introvert."
+    },
+    {
+      "scene": "soda",
+      "text": "It's also why a soda can left in the freezer goes boom."
+    },
+    {
+      "scene": "lake",
+      "text": "But here's the important part. Lakes freeze from the top down."
+    },
+    {
+      "scene": "blanket",
+      "text": "The ice sits on top like a blanket, and the water below stays liquid."
+    },
+    {
+      "scene": "fish",
+      "text": "So the fish just hang out down there all winter, completely unbothered."
+    },
+    {
+      "scene": "sink",
+      "text": "If ice sank, lakes could freeze from the bottom up. Terrible news for fish."
+    },
+    {
+      "scene": "outro",
+      "text": "So next time ice clinks in your drink, show some respect."
+    },
+    {
+      "scene": "end",
+      "text": "It's breaking the rules, and saving the fish."
+    }
+  ]
+}

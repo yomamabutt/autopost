@@ -1,0 +1,80 @@
+{
+  "title": "ears",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "end_card": "Follow for more random facts",
+  "lines": [
+    {
+      "scene": "hook",
+      "text": "Why do your ears pop on a plane?"
+    },
+    {
+      "scene": "room",
+      "text": "Behind your eardrum is a tiny room full of air."
+    },
+    {
+      "scene": "equal",
+      "text": "Normally, the air inside and the air outside push equally. Everybody's happy."
+    },
+    {
+      "scene": "climb",
+      "text": "Then the plane climbs, and the air pressure in the cabin drops."
+    },
+    {
+      "scene": "cabin",
+      "text": "Planes do pump air in, but it still feels like standing on a tall mountain."
+    },
+    {
+      "scene": "bulge",
+      "text": "So the trapped air pushes your eardrum outward, like a tiny balloon."
+    },
+    {
+      "scene": "muffle",
+      "text": "A stretched eardrum can't wobble properly, so everything sounds underwater."
+    },
+    {
+      "scene": "tube",
+      "text": "Luckily, that room has an emergency exit: the Eustachian tube."
+    },
+    {
+      "scene": "throat",
+      "text": "It runs from your ear to the back of your nose. Yes, they're connected. Gross."
+    },
+    {
+      "scene": "popping",
+      "text": "It's usually squeezed shut. But when you swallow or yawn, it opens, and... pop!"
+    },
+    {
+      "scene": "landing",
+      "text": "Landing is worse. Now the outside pressure is higher, and your eardrum gets pushed in."
+    },
+    {
+      "scene": "door",
+      "text": "And the tube is like a stubborn door. Air gets out easily, but getting back in is a fight."
+    },
+    {
+      "scene": "baby",
+      "text": "That's one reason babies cry on the way down. Nobody told them the trick."
+    },
+    {
+      "scene": "gum",
+      "text": "So chew gum, sip water, or fake a giant yawn."
+    },
+    {
+      "scene": "yawn",
+      "text": "Warning: yawns are contagious. You may take out the whole row."
+    },
+    {
+      "scene": "cold",
+      "text": "Got a cold? The tube swells up, so it can hurt more."
+    },
+    {
+      "scene": "outro",
+      "text": "So that pop isn't your ear breaking."
+    },
+    {
+      "scene": "end",
+      "text": "It's basically your ear, burping through your nose."
+    }
+  ]
+}

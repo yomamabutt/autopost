@@ -1,0 +1,80 @@
+{
+  "title": "banana",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "end_card": "Follow for more random facts",
+  "lines": [
+    {
+      "scene": "hook",
+      "text": "Your banana is radioactive. Stay calm."
+    },
+    {
+      "scene": "potassium",
+      "text": "Bananas are full of potassium, and your body needs it."
+    },
+    {
+      "scene": "weirdo",
+      "text": "But roughly one in every ten thousand potassium atoms is a weirdo: potassium forty."
+    },
+    {
+      "scene": "unstable",
+      "text": "It's unstable. Sooner or later, it falls apart and spits out a bit of radiation."
+    },
+    {
+      "scene": "clicks",
+      "text": "In one banana, that happens about fifteen times every second."
+    },
+    {
+      "scene": "slow",
+      "text": "And it's patient. Half of it takes over a billion years to decay."
+    },
+    {
+      "scene": "port",
+      "text": "A big shipment of bananas can even set off radiation alarms at ports."
+    },
+    {
+      "scene": "guard",
+      "text": "Imagine being the guard who has to arrest a banana."
+    },
+    {
+      "scene": "flight",
+      "text": "But one flight across the US gives you roughly as much as four hundred bananas."
+    },
+    {
+      "scene": "you",
+      "text": "And here's the twist. You are also radioactive."
+    },
+    {
+      "scene": "body",
+      "text": "Your body holds way more potassium than a banana, so you're ticking thousands of times a second."
+    },
+    {
+      "scene": "hug",
+      "text": "Which means a hug is technically a radiation event. Worth it."
+    },
+    {
+      "scene": "extra",
+      "text": "And eating more bananas won't build it up. Your body just pees out the extra."
+    },
+    {
+      "scene": "danger",
+      "text": "To get a dangerous dose, you'd need millions of bananas. At once."
+    },
+    {
+      "scene": "stomach",
+      "text": "Your stomach would file a complaint long before that."
+    },
+    {
+      "scene": "nuts",
+      "text": "Want a real show-off? Brazil nuts can be even more radioactive."
+    },
+    {
+      "scene": "outro",
+      "text": "So, is your banana dangerous? Nope."
+    },
+    {
+      "scene": "end",
+      "text": "It's just a snack with a very tiny superpower."
+    }
+  ]
+}
