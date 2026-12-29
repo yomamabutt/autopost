@@ -14,7 +14,7 @@ Work in `reels/`. Copy the newest reel folder as a starting point; `reels/README
 - The narrator (cap, blue shirt) explains. The sidekick (red shirt) speaks 3 to 5 short lines, saying what the viewer is thinking.
 - Give most lines a sound effect on the exact word. The engine adds whooshes and camera cuts by itself.
 - `cover` repeats the hook and `question` asks viewers something easy to answer. Both show on the end screen; the last line uses scene `ask`.
-- Do not repeat a topic. Done: plane windows, fake coins, microwave, headphones, blue sky, gloves on phones, onions, fridge, GPS, tickling, manhole covers, bread in the fridge, ice, ears on planes, bananas.
+- Do not repeat a topic. Done: plane windows, fake coins, microwave, headphones, blue sky, gloves on phones, onions, fridge, GPS, tickling, manhole covers, bread in the fridge, ice, ears on planes, bananas, cats landing on their feet.
 
 ## Steps
 1. `bash reels/tools/setup.sh` if the tools are not installed yet.
@@ -23,5 +23,12 @@ Work in `reels/`. Copy the newest reel folder as a starting point; `reels/README
 4. Run `sheet.py` and look at the sheet. Fix overlaps, text past the card edge, and pictures that contradict the narration.
 5. Render, then check length, 1080x1920, and that there are no silent gaps.
 6. Add the caption, hashtags, YouTube title and pinned comment to `POSTING_KIT.txt`, and send the videos.
+
+## Flashier style (HyperFrames)
+`reels/cat/` is a full-screen version animated with HyperFrames, the free local tool. HeyGen's hosted compose tool refuses coding sessions.
+1. In a scratch folder: `npm i hyperframes gsap --ignore-scripts`, and set `HYPERFRAMES_BROWSER_PATH` to the installed Chromium.
+2. Write `script.json`, run `tts.py`, then `python build.py <path to gsap.min.js>` to mix the sound and write the timings.
+3. Draw the scenes in `scenes.js`. `draw(t)` must depend only on `t`.
+4. `npx hyperframes lint <reel>`, look at stills, then `npx hyperframes render <reel> -f 30 -w 4 -o out.mp4`.
 
 Never post, or buy views or followers. The user approves and posts.

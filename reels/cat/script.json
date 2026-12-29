@@ -1,0 +1,251 @@
+{
+ "title": "cat",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "cover": [
+  "WHY DO CATS LAND",
+  "ON THEIR FEET?"
+ ],
+ "question": [
+  "LANDS IT, OR",
+  "MISSES THE COUCH?"
+ ],
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "Why do cats always land on their feet?",
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "hook",
+   "who": "friend",
+   "text": "Are they cheating?",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "air",
+   "text": "Kind of. A falling cat has nothing to push against. It's just air.",
+   "sfx": [
+    [
+     "whoosh",
+     0.9
+    ]
+   ]
+  },
+  {
+   "scene": "ear",
+   "text": "So first, its inner ear works out which way is down.",
+   "sfx": [
+    [
+     "ding",
+     "down"
+    ]
+   ]
+  },
+  {
+   "scene": "bend",
+   "text": "Then the cat bends in the middle, so its front half and back half can turn separately.",
+   "sfx": [
+    [
+     "boing",
+     "bends"
+    ]
+   ]
+  },
+  {
+   "scene": "bend",
+   "who": "friend",
+   "text": "It's two cats?!",
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "front",
+   "text": "Basically. It tucks its front legs in, and the front half spins fast. Like a figure skater.",
+   "sfx": [
+    [
+     "pop",
+     "tucks"
+    ],
+    [
+     "whoosh",
+     "spins"
+    ],
+    [
+     "ding",
+     "skater"
+    ]
+   ]
+  },
+  {
+   "scene": "back",
+   "text": "The back legs stick out, so the back half barely turns.",
+   "sfx": [
+    [
+     "pop",
+     "stick"
+    ]
+   ]
+  },
+  {
+   "scene": "swap",
+   "text": "Then it swaps. Front legs out, back legs in, and the back half catches up.",
+   "sfx": [
+    [
+     "pop",
+     "out,"
+    ],
+    [
+     "pop",
+     "in,"
+    ],
+    [
+     "whoosh",
+     "catches"
+    ]
+   ]
+  },
+  {
+   "scene": "spine",
+   "text": "A super bendy spine makes it possible. And cats have tiny, floating collarbones.",
+   "sfx": [
+    [
+     "boing",
+     "bendy"
+    ],
+    [
+     "pop",
+     "floating"
+    ]
+   ]
+  },
+  {
+   "scene": "film",
+   "text": "In 1894, a scientist filmed a falling cat to see how it worked.",
+   "sfx": [
+    [
+     "ticks",
+     "filmed"
+    ]
+   ]
+  },
+  {
+   "scene": "cheat",
+   "text": "Some physicists still said the cat was cheating, by pushing off the guy's hands.",
+   "sfx": [
+    [
+     "buzz",
+     "cheating,"
+    ]
+   ]
+  },
+  {
+   "scene": "cheat",
+   "who": "friend",
+   "text": "I knew it!",
+   "sfx": [
+    [
+     "ding",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "math",
+   "text": "Nope. The cat was innocent. But the full math took until 1969.",
+   "sfx": [
+    [
+     "buzz",
+     0.05
+    ],
+    [
+     "boom",
+     "1969."
+    ]
+   ]
+  },
+  {
+   "scene": "math",
+   "who": "friend",
+   "text": "What did the cat think?",
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "stare",
+   "text": "Unimpressed.",
+   "sfx": [
+    [
+     "boom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "scene": "kitten",
+   "text": "Kittens start practicing at just a few weeks old.",
+   "sfx": [
+    [
+     "boing",
+     "practicing"
+    ]
+   ]
+  },
+  {
+   "scene": "window",
+   "text": "But it doesn't always work. Falls can still really hurt cats, so keep those windows screened.",
+   "sfx": [
+    [
+     "buzz",
+     "always"
+    ],
+    [
+     "ding",
+     "screened."
+    ]
+   ]
+  },
+  {
+   "scene": "cool",
+   "text": "So cats don't break the laws of physics. They just know them better than you.",
+   "sfx": [
+    [
+     "ding",
+     "better"
+    ]
+   ]
+  },
+  {
+   "scene": "ask",
+   "text": "Does your cat land it, or miss the couch completely?",
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "boom",
+     "miss"
+    ]
+   ]
+  }
+ ]
+}
