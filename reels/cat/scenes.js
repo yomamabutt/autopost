@@ -87,7 +87,7 @@ ear(lt,t){const a=wt("ear","down"),k=ramp(lt,a-.35,.35),ang=k>=1?0:(1-k)*(lt*620
  +head("BUILT-IN BALANCE SENSOR",INK,YEL,44)+popAt(lt,a,780,945,TO(0,0,"DOWN!",84,YEL))},
 bend(lt,t){const a=wt("bend","bends"),f=fr("bend"),k=back((lt-a)/.4)*(lt>a),q=ramp(lt,f-.05,.2);
  return burst(t,"#ffd84d","#ffe37a")+cat(545,740+12*sin(t*4),1.22-.12*q,{rf:180,rb:180,lf:.6,lb:.6,t,bend:34*k,two:lt>a+.5,gap:60*q,twin:q>.3,face:{lid:q>.3?.05:.45,look:[q,0]}})
- +head(q>.3?"TWO CATS?!":"STEP 1: BEND")+(q<.3?popAt(lt,wt("bend","front"),250,1050,tag("FRONT",48,OR,INK,-5))+popAt(lt,wt("bend","back"),830,1050,tag("BACK",48,BLUE,WHITE,5)):"")},
+ +head(q>.3?"TWO CATS?!":"STEP 1: BEND")+(q<.3?popAt(lt,wt("bend","front"),250,1025,tag("FRONT",48,OR,INK,-5))+popAt(lt,wt("bend","back"),830,1025,tag("BACK",48,BLUE,WHITE,5)):"")},
 front(lt,t){const a=wt("front","tucks"),b=wt("front","spins"),c=wt("front","figure")-.1;
  if(lt<c){const k=ramp(lt,a,.18),r=180+180*ramp(lt,b-.05,.5),on=lt>b-.05&&lt<b+.5;
   return burst(t,"#ff8fb8","#ffa6c8")+cat(545,730,1.2,{rf:r,rb:180-12*ramp(lt,b,.5),lf:mix(.8,-.25,k),lb:.95,two:1,t,bend:20*(1-ramp(lt,b,.5)),face:{lid:.45}})
@@ -98,10 +98,10 @@ front(lt,t){const a=wt("front","tucks"),b=wt("front","spins"),c=wt("front","figu
  +[0,1,2].map(i=>op(.7,EL(540,560+i*170,250+20*sin(l*20+i),26,"none",st(7,WHITE)))).join("")+head("GRACEFUL. SORT OF.")
  +[[200,480],[880,520],[240,860],[850,850]].map(([x,q],i)=>g(`translate(${x} ${q}) scale(${.6+.5*abs(sin(l*5+i))})`,P("M0 -40L9 -9L40 0L9 9L0 40L-9 9L-40 0L-9 -9Z",YEL,st(6)))).join("")},
 back(lt,t){const a=wt("back","stick");return burst(t,"#6ccbf5","#86d8fb")+cat(545,740,1.2,{rf:0,rb:168-6*sin(t*2),lf:-.25,lb:mix(.5,1.25,back((lt-a)/.3)*(lt>a)),two:1,t})
- +head("BACK LEGS OUT = SLOW",INK,YEL,48)+popAt(lt,wt("back","barely"),820,1050,tag("zzz...",50,WHITE,INK,-6))},
+ +head("BACK LEGS OUT = SLOW",INK,YEL,48)+popAt(lt,wt("back","barely"),820,1025,tag("zzz...",50,WHITE,INK,-6))},
 swap(lt,t){const a=wt("swap","out"),b=wt("swap","in"),c=wt("swap","catches")-.05,k=ramp(lt,c,.55);
  return burst(t,"#3fc796","#5bd6a9")+cat(550,740+(lt>c+.55?-18*abs(sin((lt-c-.55)*9))*max(0,1-(lt-c-.55)*1.5):0),1.2,{rf:-10*k*(1-k)*4,rb:168+192*k,lf:mix(-.25,1,ramp(lt,a,.18)),lb:mix(1.25,k>=1?1:-.25,k>=1?1:ramp(lt,b,.18)),two:k<1,t,face:{lid:.45}})
- +head(k>=1?"FEET: DOWN.":"NOW SWAP!")+(k<1?popAt(lt,a,250,1050,tag("LEGS OUT",44,OR,INK,-4))+popAt(lt,b,810,1050,tag("LEGS IN",44,BLUE,WHITE,4)):popAt(lt,c+.55,550,1030,tag("TA-DA",62,YEL,INK,-4)))},
+ +head(k>=1?"FEET: DOWN.":"NOW SWAP!")+(k<1?popAt(lt,a,250,1025,tag("LEGS OUT",44,OR,INK,-4))+popAt(lt,b,810,1025,tag("LEGS IN",44,BLUE,WHITE,4)):popAt(lt,c+.55,550,1025,tag("TA-DA",62,YEL,INK,-4)))},
 spine(lt,t){const c=wt("spine","and")-.05;
  if(lt<c){const A=70*back((lt-.35)/.5)*(lt>.35);let d="",s="";for(let i=0;i<=40;i++){const x=250+i*15,y=740+A*sin(i*.32+t*6);d+=(i?"L":"M")+x+" "+y;if(i%3===1)s+=C(x,y,13,WHITE,st(5))}
   const yb=740+A*sin(40*.32+t*6),ya=740+A*sin(t*6);
@@ -113,7 +113,7 @@ spine(lt,t){const c=wt("spine","and")-.05;
 film(lt,t){const off=(lt*260)%360,one=(i)=>{const k=cl((i%6)/5);return g(`translate(${i*360-off} 0)`,R(12,520,336,380,16,"#f0dfb8",st(6)),cat(180,560+i%6*50+20,.42,{rf:180+180*sm(k*1.8),rb:180+180*sm(k*1.8-.7),lf:.5,lb:.5,bend:24*sin(PI*k),id:"m"+i}))};
  let holes="";for(let i=-1;i<15;i++)holes+=R(i*90-(lt*260)%90,456,46,34,8,"#f0dfb8","")+R(i*90-(lt*260)%90,930,46,34,8,"#f0dfb8","");
  const base=floor(lt*260/360);let f="";for(let i=0;i<5;i++)f+=g(`translate(${i*360-off} 0)`,one2(i+base));
- return `<rect width="1080" height="1200" fill="#cbb084"/>`+`<g>${R(-40,430,1160,560,0,"#2a211a")}${holes}${f}</g><rect width="1080" height="1200" fill="#a8783022"/>`+popAt(lt,.15,540,330,TO(0,0,"1894",150,YEL,24))+popAt(lt,wt("film","filmed"),540,1070,tag("CAT CAM",50,INK,YEL,-3));
+ return `<rect width="1080" height="1200" fill="#cbb084"/>`+`<g>${R(-40,430,1160,560,0,"#2a211a")}${holes}${f}</g><rect width="1080" height="1200" fill="#a8783022"/>`+popAt(lt,.15,540,330,TO(0,0,"1894",150,YEL,24))+popAt(lt,wt("film","filmed"),540,1025,tag("CAT CAM",50,INK,YEL,-3));
  function one2(n){const k=(n%6)/5;return R(12,520,336,380,16,"#f0dfb8",st(6))+cat(185,610+(n%6)*32,.4,{rf:180+180*sm(k*1.8),rb:180+180*sm(k*1.8-.7),lf:.5,lb:.5,bend:24*sin(PI*k),id:"m"+n})}},
 cheat(lt,t){const a=wt("cheat","cheating"),b=wt("cheat","pushing"),y=690+14*sin(t*4);
  const hand=(x,d)=>g(`translate(${x} ${470+(lt>b?10*sin(lt*22):0)}) scale(${d} 1)`,P("M0 -170V10","none",st(96)),P("M0 -170V10","none",st(78,"#4a5a70")),R(-46,-50,92,36,10,WHITE,st(7)),P("M-34 0V80M-6 0V98M22 0V92M46 -10V62","none",st(36)),P("M-34 0V80M-6 0V98M22 0V92M46 -10V62","none",st(22,SKIN)));
