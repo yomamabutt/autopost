@@ -14,7 +14,7 @@ for src, ln in zip(script["lines"], lines):
         events.append((t, name, 0.34)); hits += [round(t, 3)] if name in ("boom", "buzz") else []
 en.make_music(B / "music.wav", total, bpm=112); en.make_sfx(B / "sfx.wav", events, total)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", B / "voice.wav", "-i", B / "music.wav", "-i", B / "sfx.wav", "-filter_complex",
-    "[0:a]apad[v];[1:a]volume=0.10[m];[v][m][2:a]amix=inputs=3:duration=shortest:normalize=0,acompressor=threshold=-18dB:ratio=3:attack=5:release=80:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[a]",
+    f"[0:a]{script.get('voice_fx', 'anull')},apad[v];[1:a]volume=0.10[m];[v][m][2:a]amix=inputs=3:duration=shortest:normalize=0,acompressor=threshold=-18dB:ratio=3:attack=5:release=80:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[a]",
     "-map", "[a]", B / "mix.wav"], check=True)
 (B / "data.js").write_text("const DATA=" + json.dumps({"total": total, "hits": hits, "lines": [{k: l.get(k) for k in ("scene", "who", "s", "e", "words")} for l in lines]}) + ";")
 shutil.copy(TOOLS / "ArchivoBlack-Regular.ttf", B / "font.ttf"); shutil.copy(HF / "base.js", B / "base.js"); shutil.copy(sys.argv[2], B / "gsap.min.js")

@@ -1,0 +1,234 @@
+{
+ "title": "stopsign",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "cover": [
+  "THIS IS A REAL",
+  "STOP SIGN"
+ ],
+ "question": [
+  "WHICH COLOR WOULD YOU",
+  "ACTUALLY STOP FOR?"
+ ],
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "This is a real stop sign. And yes, it's yellow.",
+   "sfx": [
+    [
+     "boom",
+     "real"
+    ],
+    [
+     "ding",
+     "yellow."
+    ]
+   ]
+  },
+  {
+   "scene": "hook",
+   "who": "friend",
+   "text": "That's illegal!",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "years",
+   "text": "Nope. For about thirty years, stop signs in America were yellow, and everybody was fine with it.",
+   "sfx": [
+    [
+     "buzz",
+     "Nope."
+    ],
+    [
+     "ticks",
+     "thirty"
+    ]
+   ]
+  },
+  {
+   "scene": "first",
+   "text": "The first ones, in Detroit, around 1915, were even worse. Just a little white square.",
+   "sfx": [
+    [
+     "ding",
+     "Detroit,"
+    ],
+    [
+     "pop",
+     "square."
+    ]
+   ]
+  },
+  {
+   "scene": "shape",
+   "text": "Then in the 1920s, they got eight sides, so you could spot one just by the shape.",
+   "sfx": [
+    [
+     "ticks",
+     "eight"
+    ],
+    [
+     "ding",
+     "shape."
+    ]
+   ]
+  },
+  {
+   "scene": "shape",
+   "who": "friend",
+   "text": "Even from behind!",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "red",
+   "text": "But why not red? Everybody already knew that red means stop.",
+   "sfx": [
+    [
+     "buzz",
+     "red?"
+    ],
+    [
+     "ding",
+     "stop."
+    ]
+   ]
+  },
+  {
+   "scene": "sun",
+   "text": "Because of the sun. Red dye faded fast. And a stop sign that fades away, is just a surprise.",
+   "sfx": [
+    [
+     "boom",
+     "sun."
+    ],
+    [
+     "buzz",
+     "surprise."
+    ]
+   ]
+  },
+  {
+   "scene": "sun",
+   "who": "friend",
+   "text": "An expensive surprise.",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "winner",
+   "text": "So yellow wasn't the best color. It was just the one that survived.",
+   "sfx": [
+    [
+     "ding",
+     "survived."
+    ]
+   ]
+  },
+  {
+   "scene": "tub",
+   "text": "Then came porcelain enamel. That's the shiny stuff on an old bathtub. Finally, a red that doesn't fade.",
+   "sfx": [
+    [
+     "bubbles",
+     "bathtub."
+    ],
+    [
+     "ding",
+     "Finally,"
+    ]
+   ]
+  },
+  {
+   "scene": "tub",
+   "who": "friend",
+   "text": "My tub is a stop sign?!",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "switch",
+   "text": "So in 1954, the rules changed, and stop signs went red.",
+   "sfx": [
+    [
+     "ticks",
+     "1954,"
+    ],
+    [
+     "boom",
+     "red."
+    ]
+   ]
+  },
+  {
+   "scene": "blue",
+   "text": "Well, most of them. In Hawaii, you can still find blue ones, on private land.",
+   "sfx": [
+    [
+     "whoosh",
+     "Hawaii,"
+    ],
+    [
+     "pop",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "scene": "blue",
+   "who": "friend",
+   "text": "Now you're just making stuff up.",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "moral",
+   "text": "Nope. So red didn't win because it's scary. It won because of bathtub paint.",
+   "sfx": [
+    [
+     "buzz",
+     "Nope."
+    ],
+    [
+     "ding",
+     "bathtub"
+    ]
+   ]
+  },
+  {
+   "scene": "ask",
+   "text": "Yellow, red, or blue: which one would you actually stop for?",
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "ding",
+     "which"
+    ]
+   ]
+  }
+ ]
+}

@@ -448,7 +448,7 @@ def pop(p, cx, cy, lt, t0, dur=0.3):
 def word_t(line, word):
     """Start time (s, global) of the first word in the line that starts with `word`."""
     for w in line["words"]:
-        if w["w"].lower().strip(".,?!'\"").startswith(word):
+        if w["w"].lower().strip(".,?!'\"").startswith(word.lower().strip(".,?!'\"")):
             return w["s"]
     return line["s"]
 

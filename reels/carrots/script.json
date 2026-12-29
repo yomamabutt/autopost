@@ -1,0 +1,206 @@
+{
+ "title": "carrots",
+ "voice": "am_michael",
+ "speed": 1.04,
+ "cover": [
+  "YOUR MOM'S CARROT FACT",
+  "WAS A WAR TRICK"
+ ],
+ "question": [
+  "SEND THIS TO WHOEVER",
+  "MADE YOU EAT CARROTS"
+ ],
+ "voice_fx": "highpass=f=170,lowpass=f=6000",
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "That thing your mom told you about carrots? It was a war trick.",
+   "sfx": [
+    [
+     "boom",
+     "war"
+    ]
+   ]
+  },
+  {
+   "scene": "hook",
+   "who": "friend",
+   "text": "Mom?!",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "dark",
+   "text": "It's 1940. London. Enemy bombers come at night, so the whole city turns off its lights.",
+   "sfx": [
+    [
+     "ding",
+     "1940."
+    ],
+    [
+     "buzz",
+     "lights."
+    ]
+   ]
+  },
+  {
+   "scene": "pilot",
+   "text": "But somehow, British pilots keep finding those bombers. In the pitch black.",
+   "sfx": [
+    [
+     "whoosh",
+     "pilots"
+    ],
+    [
+     "pop",
+     "black."
+    ]
+   ]
+  },
+  {
+   "scene": "pilot",
+   "who": "friend",
+   "text": "Okay, how?",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "radar",
+   "text": "With a brand new gadget, hidden inside the plane. Radar. And it was top secret.",
+   "sfx": [
+    [
+     "ding",
+     "Radar."
+    ],
+    [
+     "boom",
+     "secret."
+    ]
+   ]
+  },
+  {
+   "scene": "cover",
+   "text": "So what did they tell everybody? Oh, our pilots just eat a lot of carrots.",
+   "sfx": [
+    [
+     "pop",
+     "carrots."
+    ]
+   ]
+  },
+  {
+   "scene": "cover",
+   "who": "friend",
+   "text": "That's the best they had?!",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "cats",
+   "text": "One pilot, John Cunningham, shot down nineteen planes at night. They nicknamed him Cat's Eyes.",
+   "sfx": [
+    [
+     "ticks",
+     "nineteen"
+    ],
+    [
+     "ding",
+     "Eyes."
+    ]
+   ]
+  },
+  {
+   "scene": "poster",
+   "text": "And people went all in. Carrot posters. Carrot recipes. Even carrots on a stick, instead of ice cream.",
+   "sfx": [
+    [
+     "pop",
+     "posters."
+    ],
+    [
+     "pop",
+     "recipes."
+    ],
+    [
+     "boing",
+     "stick,"
+    ]
+   ]
+  },
+  {
+   "scene": "fooled",
+   "text": "Did it fool the enemy? Most historians say, probably not.",
+   "sfx": [
+    [
+     "buzz",
+     "not."
+    ]
+   ]
+  },
+  {
+   "scene": "fooled",
+   "who": "friend",
+   "text": "It fooled my mom!",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "truth",
+   "text": "Now, one part is true. Your body turns carrots into vitamin A. And if you're really low on it, you see worse in the dark.",
+   "sfx": [
+    [
+     "ding",
+     "true."
+    ],
+    [
+     "pop",
+     "vitamin"
+    ]
+   ]
+  },
+  {
+   "scene": "extra",
+   "text": "But eating extra? No superpowers. You're just a regular person, full of carrots.",
+   "sfx": [
+    [
+     "buzz",
+     "superpowers."
+    ],
+    [
+     "boing",
+     "full"
+    ]
+   ]
+  },
+  {
+   "scene": "ask",
+   "text": "Send this to whoever made you eat them.",
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "ding",
+     "whoever"
+    ]
+   ]
+  }
+ ]
+}

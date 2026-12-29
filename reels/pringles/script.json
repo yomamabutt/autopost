@@ -1,0 +1,215 @@
+{
+ "title": "pringles",
+ "voice": "am_michael",
+ "speed": 1.04,
+ "cover": [
+  "THERE'S A MAN BURIED",
+  "IN A PRINGLES CAN"
+ ],
+ "question": [
+  "WHAT WOULD YOU BE BURIED IN?",
+  "WRONG ANSWERS ONLY"
+ ],
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "There's a man buried in a Pringles can.",
+   "sfx": [
+    [
+     "boom",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "hook",
+   "who": "friend",
+   "text": "I'm sorry, what?!",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "mad",
+   "text": "Rewind to the 1950s. People are mad at chips. They're broken, greasy, stale, and the bag is mostly air.",
+   "sfx": [
+    [
+     "pop",
+     "broken,"
+    ],
+    [
+     "buzz",
+     "air."
+    ]
+   ]
+  },
+  {
+   "scene": "mad",
+   "who": "friend",
+   "text": "So nothing changed.",
+   "sfx": [
+    [
+     "ding",
+     0.4
+    ]
+   ]
+  },
+  {
+   "scene": "job",
+   "text": "So a soap company hands the problem to a chemist, named Fred.",
+   "sfx": [
+    [
+     "bubbles",
+     "soap"
+    ],
+    [
+     "ding",
+     "Fred."
+    ]
+   ]
+  },
+  {
+   "scene": "saddle",
+   "text": "Fred makes a chip shaped like a saddle. That double curve makes it stronger, and they stack perfectly.",
+   "sfx": [
+    [
+     "boing",
+     "saddle."
+    ],
+    [
+     "ticks",
+     "stack"
+    ]
+   ]
+  },
+  {
+   "scene": "tube",
+   "text": "And bags? Too flimsy. So he puts them in a tube. Like tennis balls, but snacks.",
+   "sfx": [
+    [
+     "buzz",
+     "flimsy."
+    ],
+    [
+     "pop",
+     "tube."
+    ]
+   ]
+  },
+  {
+   "scene": "taste",
+   "text": "There was one tiny problem. They tasted terrible.",
+   "sfx": [
+    [
+     "boom",
+     "terrible."
+    ]
+   ]
+  },
+  {
+   "scene": "taste",
+   "who": "friend",
+   "text": "That's kind of the main part!",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "fix",
+   "text": "Fred got pulled off the project. Years later, someone else at the company fixed the taste.",
+   "sfx": [
+    [
+     "whoosh",
+     "pulled"
+    ],
+    [
+     "ding",
+     "fixed"
+    ]
+   ]
+  },
+  {
+   "scene": "robot",
+   "text": "And the machine that cooked them? A science fiction writer helped build it. Really.",
+   "sfx": [
+    [
+     "ticks",
+     "machine"
+    ],
+    [
+     "ding",
+     "Really."
+    ]
+   ]
+  },
+  {
+   "scene": "proud",
+   "text": "But Fred stayed proud of that can. So proud, that he told his kids: bury me in one.",
+   "sfx": [
+    [
+     "ding",
+     "proud"
+    ],
+    [
+     "boom",
+     "bury"
+    ]
+   ]
+  },
+  {
+   "scene": "proud",
+   "who": "friend",
+   "text": "And they said yes?!",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "store",
+   "text": "In 2008, on the way to the funeral home, they stopped at a store and bought the can. Some of his ashes are in it today.",
+   "sfx": [
+    [
+     "whoosh",
+     "way"
+    ],
+    [
+     "ding",
+     "bought"
+    ]
+   ]
+  },
+  {
+   "scene": "moral",
+   "text": "That's not a snack. That's commitment.",
+   "sfx": [
+    [
+     "ding",
+     "commitment."
+    ]
+   ]
+  },
+  {
+   "scene": "ask",
+   "text": "What would you be buried in? Wrong answers only.",
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "boing",
+     "Wrong"
+    ]
+   ]
+  }
+ ]
+}
