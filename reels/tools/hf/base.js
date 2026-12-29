@@ -69,7 +69,7 @@ function draw(t){let i=SC.length-1;while(i>0&&t<SC[i].s)i--;const s=SC[i],lt=t-s
  const bl=wrap(t,3.7)<.12;
  let o=(LK.gray?`<filter id="gray" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/></filter>`:"")+`<clipPath id="pan"><rect width="1080" height="1190"/></clipPath><g clip-path="url(#pan)">`+g(`translate(${540+sx} ${240+sy}) scale(${z}) translate(-540 -240)`,V[s.k](lt,t))+`</g>`
  +`<g ${GF}>`+`<rect y="1190" width="1080" height="730" fill="${CREAM}"/><rect y="1650" width="1080" height="270" fill="#e8d2b0"/><path d="M-10 1190H1090" ${st(12)}/><path d="M-10 1650H1090" ${st(8)}/>`
- +host(300,1700,.95,t,{talk:nt,up:!!ft,wave:ask,look:ft?[.9,0]:[.5,-.8],blink:bl})+host(765,1700,.88,t,{friend:1,talk:ft,up:!!ft,wave:ask&&lt>1,look:ft?[-.2,-.3]:[-.4,-.8],blink:wrap(t+1.4,4.3)<.12})+`</g>`;
+ +(LK.away&&LK.away(t)?"":host(300,1700,.95,t,{talk:nt,up:!!ft,wave:ask,look:ft?[.9,0]:[.5,-.8],blink:bl}))+host(765,1700,.88,t,{friend:1,talk:ft,up:!!ft,wave:ask&&lt>1,look:ft?[-.2,-.3]:[-.4,-.8],blink:wrap(t+1.4,4.3)<.12})+`</g>`;
  // wipe between scenes: two stripes that cross the picture
  for(const c of SC.slice(1)){const u=(t-c.s+.15)/.3;if(u>0&&u<1){const x=mix(-1500,1300,u);o+=`<g clip-path="url(#pan)">`+P(`M${x} -20h900l-260 1240h-900Z`,LK.gray?WHITE:YEL,"")+P(`M${x+150} -20h560l-260 1240h-560Z`,INK,"")+`</g><path d="M-10 1190H1090" ${st(12)}/>`}}
  return o+R(375,120,330,74,37,INK,st(6,HI))+T(540,158,"TINY GENIUS",36,HI)+(LK.over?LK.over(t):"")+caption(t)}

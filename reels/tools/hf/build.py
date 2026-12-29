@@ -18,6 +18,8 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", B / "voice.wav", "-i", B / 
     "-map", "[a]", B / "mix.wav"], check=True)
 (B / "data.js").write_text("const DATA=" + json.dumps({"total": total, "hits": hits, "lines": [{k: l.get(k) for k in ("scene", "who", "s", "e", "words")} for l in lines]}) + ";")
 shutil.copy(TOOLS / "ArchivoBlack-Regular.ttf", B / "font.ttf"); shutil.copy(HF / "base.js", B / "base.js"); shutil.copy(sys.argv[2], B / "gsap.min.js")
+mv = {n: json.loads((TOOLS / "moves" / f"{n}.json").read_text()) for n in script.get("moves", [])}   # recorded moves the reel asks for
+(B / "moves.js").write_text((HF / "moves.js").read_text() + "const MV=" + json.dumps(mv, separators=(",", ":")) + ";" if mv else "")
 page = HERE / "index.html"; import re
 page.write_text(re.sub(r'data-duration="[\d.]+"', f'data-duration="{total}"', (HF / "index.html").read_text()))
 print("ready", total)

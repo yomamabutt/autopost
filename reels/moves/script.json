@@ -1,0 +1,10 @@
+{"title":"moves","voice":"am_michael","speed":1.04,"cover":["THE TINY GENIUS","CAN MOVE NOW"],"question":["WHAT SHOULD HE","DO NEXT?"],"moves":["run","kick","backflip","twist"],
+"lines":[
+{"scene":"run","text":"I'm the Tiny Genius, and I just learned how to run!","sfx":[["whoosh",0.1]]},
+{"scene":"kick","text":"I can kick a ball.","sfx":[["pop","ball."]]},
+{"scene":"kick","who":"friend","text":"Ow! My face!","sfx":[["boing",0.0]]},
+{"scene":"flip","text":"I can even do a backflip!","sfx":[["whoosh","backflip!"]]},
+{"scene":"flip","who":"friend","text":"No way! Do it again!","sfx":[["ding",0.1]]},
+{"scene":"dance","text":"And, apparently, I dance now.","sfx":[["ding","dance"]]},
+{"scene":"dance","who":"friend","text":"Please stop.","sfx":[["buzz","stop."]]}
+]}
