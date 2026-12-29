@@ -3,3 +3,4 @@ tokens.json
 *.mp4
 __pycache__/
 reels/*/build/
+.hyperframes/
