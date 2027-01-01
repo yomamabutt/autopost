@@ -1,0 +1,19 @@
+{"title":"eiffel","voice":"am_michael","speed":1.1,"cover":["HE SOLD THE","EIFFEL TOWER"],"question":["SEND THIS TO THE FRIEND","WHO WOULD'VE BOUGHT IT"],
+"lines":[
+{"scene":"hook","text":"This man sold the Eiffel Tower. He did not own the Eiffel Tower.","sfx":[["ding","sold"],["boom","not"]]},
+{"scene":"hook","who":"friend","text":"Who BOUGHT it?!","sfx":[["boing",0.1]]},
+{"scene":"news","text":"It's 1925. A con man named Victor reads that the tower costs a fortune to fix.","sfx":[["pop","Victor"],["ding","fortune"]]},
+{"scene":"paper","text":"So he gets fake government paper, a fancy hotel room, and invites the scrap metal dealers of Paris.","sfx":[["pop","paper,"],["ding","hotel"],["ticks","scrap"]]},
+{"scene":"pitch","text":"He says, we're selling the tower for scrap. But shh. It's a secret.","sfx":[["boom","scrap."],["whoosh","shh."]]},
+{"scene":"bribe","text":"He picks one buyer. Then he asks him for a bribe, on top.","sfx":[["ding","buyer."],["buzz","bribe,"]]},
+{"scene":"bribe","who":"friend","text":"Okay, now he sounds official.","sfx":[["boing",0.1]]},
+{"scene":"gone","text":"Victor takes the money, and runs off to Austria. He checks the newspapers. Nothing. The buyer was too embarrassed to tell anyone.","sfx":[["whoosh","runs"],["ticks","newspapers."],["buzz","embarrassed"]]},
+{"scene":"again","text":"So the story goes, he went back to Paris, and tried it again!","sfx":[["ding","again!"]]},
+{"scene":"again","who":"friend","text":"The SAME tower?!","sfx":[["boing",0.1]]},
+{"scene":"box","text":"He also sold a box that prints money. It took six hours to make one bill. Because he hid a real one inside.","sfx":[["ticks","prints"],["ding","real"]]},
+{"scene":"sheriff","text":"He even sold one to a sheriff. And when the sheriff came back angry, Victor paid him, with fake money.","sfx":[["pop","sheriff."],["buzz","angry,"],["ding","fake"]]},
+{"scene":"escape","text":"They finally locked him up. He climbed out on a rope of bed sheets, pretending to wash the windows.","sfx":[["boom","locked"],["whoosh","climbed"],["bubbles","wash"]]},
+{"scene":"job","text":"They caught him again. And when he died, his death certificate listed his job. Apprentice salesman.","sfx":[["buzz","caught"],["ding","Apprentice"]]},
+{"scene":"job","who":"friend","text":"APPRENTICE?!","sfx":[["boing",0.1]]},
+{"scene":"ask","text":"Now send this to the friend who would've bought the tower.","sfx":[["pop",0.1],["ding","friend"]]}
+]}

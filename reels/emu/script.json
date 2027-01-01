@@ -1,0 +1,18 @@
+{"title":"emu","voice":"am_michael","speed":1.04,"cover":["AUSTRALIA LOST A WAR","TO BIRDS"],"question":["YOU VS ONE EMU","WHO WINS?"],"moves":["run","march","creep"],
+"lines":[
+{"scene":"hook","text":"Australia once went to war with birds. And the birds won.","sfx":[["boom","war"],["ding","won."]]},
+{"scene":"hook","who":"friend","text":"Like, pigeons?!","sfx":[["boing",0.1]]},
+{"scene":"size","text":"Worse. Emus. As tall as a person, and they run thirty miles an hour.","sfx":[["boom","Emus."],["whoosh","run"]]},
+{"scene":"farm","text":"It's 1932. About twenty thousand of them show up at the farms, eat the wheat, and wreck the fences.","sfx":[["ticks","twenty"],["buzz","wreck"]]},
+{"scene":"army","text":"So the farmers call the army. And the army sends, three guys. With two machine guns.","sfx":[["ding","army."],["pop","three"]]},
+{"scene":"army","who":"friend","text":"Three?!","sfx":[["boing",0.1]]},
+{"scene":"sneak","text":"They hide by a dam. Over a thousand emus walk right up. And then, the gun jams.","sfx":[["ticks","thousand"],["buzz","jams."]]},
+{"scene":"truck","text":"So they put a gun on a truck. But the truck can't catch them. And the ride is so bumpy, nobody fires a single shot.","sfx":[["ding","truck."],["whoosh","catch"],["boing","bumpy,"]]},
+{"scene":"boss","text":"The soldiers even said each group had a lookout. One big emu kept watch, while the others ate.","sfx":[["pop","lookout."],["ding","watch,"]]},
+{"scene":"boss","who":"friend","text":"They had a manager?!","sfx":[["boing",0.1]]},
+{"scene":"tank","text":"After about a month, the army went home. The major said emus face machine guns like tanks.","sfx":[["whoosh","home."],["boom","tanks."]]},
+{"scene":"again","text":"Later, the farmers asked for the army again. Three more times. The answer was no.","sfx":[["ticks","Three"],["buzz","no."]]},
+{"scene":"again","who":"friend","text":"They were scared.","sfx":[["pop",0.1]]},
+{"scene":"fence","text":"So what did they use instead? Better fences.","sfx":[["ding","fences."]]},
+{"scene":"ask","text":"So, be honest. You, against one emu. Who wins?","sfx":[["pop",0.1],["boing","Who"]]}
+]}

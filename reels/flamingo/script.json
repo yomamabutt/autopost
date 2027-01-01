@@ -1,0 +1,17 @@
+{"title":"flamingo","voice":"am_michael","speed":1.05,"cover":["FLAMINGOS AREN'T","BORN PINK"],"question":["IF YOU TURNED INTO YOUR FOOD","WHAT COLOR ARE YOU?"],
+"lines":[
+{"scene":"hook","text":"Flamingos aren't born pink. That's their lunch, showing through.","sfx":[["boom","pink."],["pop","lunch,"]]},
+{"scene":"hook","who":"friend","text":"Their WHAT?!","sfx":[["boing",0.1]]},
+{"scene":"baby","text":"They hatch gray. Like a tiny, angry ball of dust.","sfx":[["pop","hatch"],["buzz","angry"]]},
+{"scene":"food","text":"Then they eat algae, and little shrimp that ate algae. It's packed with color, from the same family as the orange in carrots.","sfx":[["bubbles","algae,"],["ding","color,"]]},
+{"scene":"liver","text":"Their liver breaks it down, and sends the color to the feathers, the legs, even the beak. Going fully pink takes a couple of years.","sfx":[["bubbles","liver"],["pop","feathers,"],["pop","legs,"],["ding","beak."]]},
+{"scene":"zoo","text":"So if a zoo gave them the wrong food, they'd slowly fade. That's why zoos mix the color into their lunch.","sfx":[["buzz","wrong"],["ding","mix"]]},
+{"scene":"zoo","who":"friend","text":"So it's hair dye, but you eat it.","sfx":[["boing",0.1]]},
+{"scene":"parents","text":"Now the sad part. Moms and dads both feed the baby a milk they make in their throat. And while they do it, they can fade too.","sfx":[["pop","both"],["buzz","fade"]]},
+{"scene":"parents","who":"friend","text":"My mom says I did that to her!","sfx":[["boing",0.1]]},
+{"scene":"people","text":"Does it work on people? A little. About ten carrots a day, for a few weeks, can turn your skin orange.","sfx":[["ticks","ten"],["ding","orange."]]},
+{"scene":"people","who":"friend","text":"I need to make a phone call.","sfx":[["pop",0.1]]},
+{"scene":"knee","text":"Oh, and that backwards knee? That's the ankle. The real knee is hiding up in the feathers.","sfx":[["boing","knee?"],["ding","ankle."]]},
+{"scene":"moral","text":"So a flamingo is just a gray bird, with a very serious diet.","sfx":[["ding","diet."]]},
+{"scene":"ask","text":"If you turned the color of your favorite food, what color would you be?","sfx":[["pop",0.1],["ding","what"]]}
+]}

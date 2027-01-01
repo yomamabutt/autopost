@@ -14,7 +14,7 @@ Work in `reels/`. Copy the newest reel folder as a starting point; `reels/README
 - The narrator (cap, blue shirt) explains. The sidekick (red shirt) speaks 3 to 5 short lines, saying what the viewer is thinking.
 - Give most lines a sound effect on the exact word. The engine adds whooshes and camera cuts by itself.
 - `cover` repeats the hook and `question` asks viewers something easy to answer. Both show on the end screen; the last line uses scene `ask`.
-- Do not repeat a topic. Done: plane windows, fake coins, microwave, headphones, blue sky, gloves on phones, onions, fridge, GPS, tickling, manhole covers, bread in the fridge, ice, ears on planes, bananas, cats landing on their feet, wrinkly fingers, the Pringles can burial, the carrot war trick, yellow stop signs.
+- Do not repeat a topic. Done: plane windows, fake coins, microwave, headphones, blue sky, gloves on phones, onions, fridge, GPS, tickling, manhole covers, bread in the fridge, ice, ears on planes, bananas, cats landing on their feet, wrinkly fingers, the Pringles can burial, the carrot war trick, yellow stop signs, the emu war, why flamingos are pink, the man who sold the Eiffel Tower.
 
 ## Steps
 1. `bash reels/tools/setup.sh` if the tools are not installed yet.
@@ -31,6 +31,6 @@ Work in `reels/`. Copy the newest reel folder as a starting point; `reels/README
 3. Draw the scenes in `scenes.js`. `draw(t)` must depend only on `t`.
 4. `npx hyperframes lint <reel>`, look at stills, then `npx hyperframes render <reel> -f 30 -w 4 -o out.mp4`.
 
-In a reel's `look.js`, `window.LOOK` can restyle a whole video (see `reels/carrots`: black and white except one color). Try one experiment like that per batch.
+In a reel's `look.js`, `window.LOOK` can restyle a whole video (see `reels/carrots`: black and white except one color). Try one experiment like that per batch. To have the narrator, The Tiny Genius, really move, list recorded moves in `script.json` `"moves"` and draw him with `genius()` (see `reels/emu`).
 
 Never buy views or followers. For the every-3-days run the user asked for: send them the 3 videos, then schedule them in Buffer at 6 PM New York time, never immediately. Outside that run, the user approves each post first.
